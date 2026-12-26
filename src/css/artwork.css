@@ -8,6 +8,7 @@
 #root > div > a {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
   max-width: 100%;
   padding: 8px 0;
@@ -17,6 +18,18 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
+}
+
+.artwork-page > a::before,
+.not-found-page > a::before,
+#root > div > a::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: rotate(-45deg);
 }
 
 .artwork-page > a:hover,

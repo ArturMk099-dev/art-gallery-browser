@@ -2,14 +2,16 @@ import type {
   ArtworksResponse,
   ArtworkDetailsResponse,
 } from "../types/artwork";
+import type { ArtworkSort } from "../types/artworkSort";
 export async function getArtworks(
   page: number,
   query: string,
   departmentId: string,
+  sort: ArtworkSort,
   signal?: AbortSignal,
 ) {
   const url = new URL("https://api.artic.edu/api/v1/artworks");
-  if (query !== "" || departmentId !== "")
+  if (query !== "" || departmentId !== "" || sort !== "default")
     url.pathname = "/api/v1/artworks/search";
   if (query !== "") {
     url.searchParams.set("query[bool][must][multi_match][query]", query);
@@ -27,6 +29,16 @@ export async function getArtworks(
       "query[bool][filter][term][department_id]",
       departmentId,
     );
+  }
+  if (sort === "id-asc" || sort === "id-desc") {
+    url.searchParams.set("sort[id]", sort === "id-asc" ? "asc" : "desc");
+  }
+  if (sort === "title-asc" || sort === "title-desc") {
+    url.searchParams.set(
+      "sort[title.keyword]",
+      sort === "title-asc" ? "asc" : "desc",
+    );
+    url.searchParams.set("sort[id]", "asc");
   }
   url.searchParams.set("page", String(page));
   url.searchParams.set("limit", String(20));

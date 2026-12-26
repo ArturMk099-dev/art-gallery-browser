@@ -1,0 +1,49 @@
+.image-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  padding: 24px;
+  background: repeating-linear-gradient(
+    135deg,
+    #e9ede3,
+    #e9ede3 12px,
+    #eff2e9 12px,
+    #eff2e9 24px
+  );
+  color: #53664b;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Artwork loading, error, and not-found states. */
+#root > div,
+#root > p {
+  width: min(640px, calc(100% - 32px));
+  margin: 64px auto;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+#root > div > p {
+  margin-top: 0;
+}
+
+#root > div > button {
+  margin-right: 12px;
+}
+
+.not-found-page {
+  padding-top: 100px;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  #root > div > a {
+    margin-top: 12px;
+  }
+}

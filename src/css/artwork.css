@@ -1,0 +1,85 @@
+.artwork-page {
+  max-width: 1040px;
+}
+
+/* The same return link appears on the artwork and fallback pages. */
+.artwork-page > a,
+.not-found-page > a,
+#root > div > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.artwork-page > a:hover,
+.not-found-page > a:hover,
+#root > div > a:hover {
+  color: #244b34;
+  text-decoration-thickness: 2px;
+}
+
+.artwork-page > img,
+.artwork-page > .image-placeholder {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  margin: 24px 0 32px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background-color: var(--paper);
+  object-fit: contain;
+}
+
+.artwork-page > .image-placeholder {
+  display: grid;
+}
+
+.artwork-page > h1 {
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+}
+
+.artwork-page > p:not(.image-placeholder) {
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.artwork-page > section {
+  margin-top: 32px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+.artwork-page > section h2 {
+  margin: 0 0 14px;
+  font-size: 1.8rem;
+}
+
+.artwork-page > section p {
+  margin: 0;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+@media (max-width: 720px) {
+  .artwork-page > section {
+    padding: 20px;
+  }
+
+  .artwork-page > img {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,105 @@
+.dropdown {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dropdown-label {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.dropdown-trigger {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 40px 11px 14px;
+  overflow: hidden;
+  border: 1px solid #bac6b7;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.88rem;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-trigger::after {
+  position: absolute;
+  top: 50%;
+  right: 17px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  content: "";
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.dropdown-trigger[aria-expanded="true"]::after {
+  transform: translateY(-20%) rotate(225deg);
+}
+
+.dropdown-trigger:hover:not(:disabled),
+.dropdown-trigger[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--paper);
+  transform: none;
+}
+
+.dropdown-trigger:disabled {
+  border-color: var(--line);
+  background: #e8eae3;
+  color: #737c71;
+}
+
+.dropdown-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  z-index: 20;
+  max-height: min(320px, 45dvh);
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #bac6b7;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 12px 32px #233c3126;
+  list-style: none;
+  scroll-padding-block: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #bac6b7 transparent;
+}
+
+.dropdown-option {
+  position: relative;
+  min-height: 44px;
+  padding: 11px 32px 11px 12px;
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.dropdown-option[aria-selected="true"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.dropdown-option[aria-selected="true"]::after {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  content: "\2713";
+}
+
+.dropdown-option.is-active {
+  background: #e3eddd;
+  box-shadow: inset 3px 0 0 var(--accent);
+}

@@ -1,0 +1,128 @@
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 11px 21px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: #244b34;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  border-color: var(--line);
+  background: #e8eae3;
+  color: #737c71;
+  cursor: not-allowed;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #bac6b7;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+select:disabled {
+  background: #e8eae3;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.gallery-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(180px, 0.8fr);
+  align-items: start;
+  gap: 18px;
+  min-width: 0;
+}
+
+.gallery-filters > form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.gallery-filters > p,
+.gallery-filters > div:not(.dropdown) {
+  grid-column: 1 / -1;
+}
+
+.gallery-filters > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Pagination's buttons are direct children of the gallery grid. */
+.gallery-page > button {
+  grid-column: auto;
+  justify-self: start;
+}
+
+.gallery-page > button + button {
+  justify-self: end;
+}
+
+@media (max-width: 1000px) {
+  .gallery-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-filters > form {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .gallery-filters {
+    gap: 16px;
+  }
+
+  .gallery-page > button {
+    width: 100%;
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .gallery-filters > form {
+    grid-template-columns: 1fr;
+  }
+}

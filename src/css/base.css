@@ -1,0 +1,84 @@
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: #f7f5ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+  --paper: #fffefb;
+  --ink: #233c31;
+  --muted: #657166;
+  --line: #dce1d7;
+  --accent: #356449;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  background:
+    radial-gradient(ellipse at top left, #e8eee1 0, transparent 55%), #f7f5ef;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+main {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  padding: 48px 32px 72px;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(2.3rem, 5vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+p {
+  line-height: 1.7;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+:where(a, button, input, select):focus-visible {
+  outline: 3px solid #9c5b27;
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  main {
+    padding: 28px 20px 48px;
+  }
+}
+
+@media (max-width: 420px) {
+  main {
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
